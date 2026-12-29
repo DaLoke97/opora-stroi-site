@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Опора — локальный ИИ-комплекс для проектирования и нормоконтроля</title>
+  <link rel="icon" type="image/svg+xml" href="img/ikonka.svg">
+  <link rel="apple-touch-icon" href="img/ikonka-192.png">
   <meta name="description" content="Опора: локальная ИИ-система для строительных инженеров — поиск по СП и ГОСТ без галлюцинаций, расчёт фундаментов, автогенерация DXF А3 по ГОСТ Р 21.101-2026 и ВОР по ГЭСН-2022.">
   <style>
     :root {
@@ -67,17 +69,12 @@
       text-decoration: none;
       letter-spacing: 0.02em;
     }
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border: 2px solid var(--accent);
-      border-radius: 6px;
-      display: grid;
-      place-items: center;
-      font-family: var(--mono);
-      font-size: 14px;
-      color: var(--accent);
-      background: var(--accent-soft);
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: block;
+      object-fit: contain;
     }
     .nav-links {
       display: flex;
@@ -459,7 +456,7 @@
 <header>
   <div class="container nav">
     <a class="brand" href="#">
-      <span class="brand-mark">ОП</span>
+      <img class="brand-logo" src="img/ikonka.svg" alt="Логотип Опора">
       <span>ОПОРА</span>
     </a>
     <ul class="nav-links">
@@ -488,6 +485,10 @@
 
       <div class="metrics">
         <div class="metric">
+          <div class="metric-val">~2,5 сек</div>
+          <div class="metric-label">Генерация полного комплекта (АР-01 + КЖ-01 + ВОР + ПЗ .docx) на ноутбуке, нормоконтроль &lt; 4 мс</div>
+        </div>
+        <div class="metric">
           <div class="metric-val">70,7%</div>
           <div class="metric-label">Автопроверка на 75 инженерных вопросах с ловушками (Gemma 4 31B, 0 критических ошибок)</div>
         </div>
@@ -496,16 +497,12 @@
           <div class="metric-label">Проиндексированная библиотека узлов + JSON-компилятор нестандартных узлов</div>
         </div>
         <div class="metric">
-          <div class="metric-val">&lt; 4 мс</div>
-          <div class="metric-label">Детерминированный нормоконтроль DXF (рамка А3, коллизии, шрифт GOST2304A, audit=0)</div>
-        </div>
-        <div class="metric">
           <div class="metric-val">10 tools</div>
           <div class="metric-label">Реестр инженерных инструментов (JSON Schema) + round-trip импорт АР DXF</div>
         </div>
         <div class="metric">
           <div class="metric-val">57 норм</div>
-          <div class="metric-label">2 468 страниц СП, ГОСТ, ФСНБ/ГЭСН и отчётов локально (SQLite FTS + bge-m3)</div>
+          <div class="metric-label">2 468 стр. в локальном индексе + встроенные правила СП 131.2025, СП 50.2024, СП 20/22/24, ГОСТ Р 21.101-2026 и ГЭСН-2022</div>
         </div>
       </div>
     </div>
