@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Опора — локальный ИИ-комплекс для проектирования и нормоконтроля</title>
+  <title>Опора — инженерная система подготовки и проверки строительной документации</title>
+  <meta name="description" content="Опора: локальная система для инженеров-строителей — единая нормативная база РФ, расчёт фундаментов и теплотехники, выпуск DXF А3 по ГОСТ Р 21.101-2026 и пояснительной записки за 2,5 секунды.">
   <link rel="icon" type="image/svg+xml" href="img/ikonka.svg">
   <link rel="apple-touch-icon" href="img/ikonka-192.png">
-  <meta name="description" content="Опора: локальная ИИ-система для строительных инженеров — поиск по СП и ГОСТ без галлюцинаций, расчёт фундаментов, автогенерация DXF А3 по ГОСТ Р 21.101-2026 и ВОР по ГЭСН-2022.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0c1118;
-      --bg-soft: #131b26;
-      --surface: #182230;
-      --surface-light: #ffffff;
-      --border: #253347;
-      --border-light: #dce3ec;
-      --text: #eef3f9;
-      --text-muted: #98a8bc;
-      --text-dark: #141c26;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      --bg: #FDFBF7;
+      --surface: #FFFFFF;
+      --sunken: #F4F0E8;
+      --line: #E2DCD0;
+      --line-strong: #C9C0B1;
+      --ink: #1A1A1A;
+      --ink-soft: #4A4A46;
+      --muted: #6C6962;
+      --wine: #87030F;
+      --wine-dark: #69020B;
+      --wine-tint: rgba(135, 3, 15, 0.06);
+      --navy: #0F3C73;
+      --ok: #1F6B3E;
+      --ok-soft: #E3F1E8;
+      --serif: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "IBM Plex Mono", Consolas, ui-monospace, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,15 +36,19 @@
     body {
       font-family: var(--sans);
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      color: var(--ink);
+      line-height: 1.62;
+      font-size: 16px;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1140px;
+    a { color: var(--navy); }
+    a:hover { color: var(--wine); }
+
+    .wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
     /* Header */
@@ -48,382 +56,511 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(12, 17, 24, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(253, 251, 247, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
-      gap: 16px;
+      height: 68px;
+      gap: 20px;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 18px;
-      color: var(--text);
+      gap: 12px;
       text-decoration: none;
-      letter-spacing: 0.02em;
+      color: var(--ink);
     }
-    .brand-logo {
+    .brand img {
       width: 34px;
       height: 34px;
-      border-radius: 8px;
+      border-radius: 6px;
       display: block;
-      object-fit: contain;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 19px;
+      letter-spacing: 0.03em;
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
     }
     .nav-links {
       display: flex;
-      gap: 24px;
+      align-items: center;
+      gap: 28px;
       list-style: none;
       font-size: 14px;
     }
     .nav-links a {
-      color: var(--text-muted);
+      color: var(--ink-soft);
       text-decoration: none;
       transition: color 0.15s;
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--wine); }
 
     /* Hero */
     .hero {
-      padding: 72px 0 56px;
-      background-image:
-        linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
-      background-size: 32px 32px;
-      border-bottom: 1px solid var(--border);
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--line);
     }
-    .badge {
-      display: inline-flex;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
       align-items: center;
-      gap: 8px;
+    }
+    .eyebrow {
       font-family: var(--mono);
       font-size: 12px;
-      color: #93c5fd;
-      background: var(--accent-soft);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 20px;
+      color: var(--wine);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
     }
     .hero h1 {
-      font-size: clamp(30px, 4.6vw, 48px);
-      line-height: 1.15;
-      font-weight: 750;
-      max-width: 840px;
-      margin-bottom: 18px;
-      letter-spacing: -0.02em;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 20px;
     }
-    .hero-sub {
-      font-size: 18px;
-      color: var(--text-muted);
-      max-width: 740px;
+    .hero-lead {
+      font-size: 17px;
+      color: var(--ink-soft);
       margin-bottom: 28px;
+      max-width: 580px;
     }
-    .hero-sub strong { color: var(--text); font-weight: 600; }
-    .cta-row {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 42px;
+      align-items: center;
+      gap: 18px;
     }
-    .btn {
+    .btn-main {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
+      padding: 12px 22px;
+      background: var(--wine);
+      color: #FDFBF7;
       text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 5px;
+      transition: background 0.15s;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
+    .btn-main:hover {
+      background: var(--wine-dark);
+      color: #FDFBF7;
     }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
+    .link-quiet {
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
+      transition: border-color 0.15s, color 0.15s;
     }
-    .btn-secondary:hover { border-color: var(--accent); }
+    .link-quiet:hover {
+      color: var(--wine);
+      border-color: var(--wine);
+    }
 
-    /* Metrics */
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
+    /* Hero Drawing Plate */
+    .hero-plate {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 4px;
+      box-shadow: 0 2px 14px rgba(26, 26, 26, 0.04);
+      cursor: zoom-in;
     }
-    .metric {
-      background: rgba(24, 34, 48, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
+    .hero-plate img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #ECE8DF;
     }
-    .metric-val {
+    .plate-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-top: 10px;
       font-family: var(--mono);
-      font-size: 26px;
-      font-weight: 700;
-      color: #fff;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .plate-cap strong { color: var(--ink); font-weight: 500; }
+
+    /* Ledger (metrics without AI cards) */
+    .ledger {
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .ledger-item {
+      padding-right: 16px;
+      border-right: 1px solid var(--line);
+    }
+    .ledger-item:last-child { border-right: none; padding-right: 0; }
+    .ledger-num {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
       line-height: 1.2;
     }
-    .metric-label {
+    .ledger-desc {
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-top: 6px;
+      line-height: 1.45;
     }
 
     /* Sections */
     section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .section-head {
-      margin-bottom: 32px;
-    }
-    .section-kicker {
+    .sec-alt { background: var(--sunken); }
+    .sec-label {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #60a5fa;
-      margin-bottom: 8px;
-    }
-    .section-title {
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--wine);
       margin-bottom: 10px;
     }
-    .section-desc {
-      color: var(--text-muted);
-      max-width: 720px;
-      font-size: 15px;
+    .sec-title {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.24;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .sec-intro {
+      color: var(--ink-soft);
+      max-width: 680px;
+      font-size: 15.5px;
     }
 
-    /* CAD Showcase Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .tab-btn {
-      background: var(--surface);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn:hover { color: var(--text); border-color: #3f5573; }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .cad-panel {
-      display: none;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 22px;
+    /* Editorial Mission (Why) */
+    .essay-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
       align-items: start;
     }
-    .cad-panel.active { display: grid; }
-    .cad-frame {
-      background: var(--surface-light);
-      border-radius: 10px;
-      padding: 10px;
-      border: 1px solid var(--border-light);
+    .essay-quote {
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.45;
+      color: var(--ink);
+      padding-left: 20px;
+      border-left: 3px solid var(--wine);
+    }
+    .essay-body p {
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      font-size: 15.5px;
+    }
+    .essay-body p:last-child { margin-bottom: 0; }
+    .essay-sign {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .essay-sign strong { color: var(--ink); font-weight: 600; }
+
+    /* Drafting Album (CAD Tabs) */
+    .album-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 11px 16px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      margin-bottom: -1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--wine);
+      border-bottom-color: var(--wine);
+    }
+    .sheet-view {
+      display: none;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .sheet-view.active { display: grid; }
+    .sheet-canvas {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 4px;
       cursor: zoom-in;
       position: relative;
-      overflow: hidden;
     }
-    .cad-frame img {
+    .sheet-canvas img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 4px;
     }
-    .zoom-hint {
+    .sheet-zoom {
       position: absolute;
-      right: 16px;
-      bottom: 16px;
-      background: rgba(12, 17, 24, 0.82);
-      color: #fff;
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 6px;
+      right: 18px;
+      bottom: 18px;
+      background: rgba(26, 26, 26, 0.8);
+      color: #FDFBF7;
       font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 3px;
     }
-    .cad-info {
+    .sheet-meta {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 24px;
     }
-    .cad-info h3 {
-      font-size: 19px;
+    .sheet-meta h3 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
       margin-bottom: 10px;
     }
-    .cad-info p {
+    .sheet-meta p {
       font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
     }
-    .spec-list {
-      list-style: none;
-      border-top: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .spec-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(37, 51, 71, 0.65);
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 13.5px;
+      margin-bottom: 18px;
     }
-    .spec-list span:first-child { color: var(--text-muted); }
-    .spec-list span:last-child { font-family: var(--mono); text-align: right; color: var(--text); }
-    .tag-ok {
+    .spec-table tr { border-top: 1px solid var(--line); }
+    .spec-table tr:last-child { border-bottom: 1px solid var(--line); }
+    .spec-table td { padding: 9px 0; vertical-align: top; }
+    .spec-table td:first-child { color: var(--muted); padding-right: 12px; }
+    .spec-table td:last-child {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      text-align: right;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .check-ok {
       display: inline-block;
       font-family: var(--mono);
       font-size: 12px;
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: var(--ok);
+      background: var(--ok-soft);
       padding: 4px 10px;
-      border-radius: 6px;
+      border-radius: 3px;
     }
 
-    /* Pipeline */
-    .pipeline {
+    /* Workflow & Architecture */
+    .split-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: start;
+      margin-top: 28px;
+    }
+    .stage-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .stage-list li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
       gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      position: relative;
-    }
-    .step-num {
+    .stage-no {
       font-family: var(--mono);
-      font-size: 12px;
-      color: #60a5fa;
+      font-size: 13px;
+      color: var(--wine);
+      padding-top: 2px;
+    }
+    .stage-list h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .stage-list p {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .tech-aside {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 26px;
+    }
+    .tech-block {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .tech-block:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+    .tech-block h3 {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
       margin-bottom: 8px;
     }
-    .step h3 { font-size: 16px; margin-bottom: 8px; }
-    .step p { font-size: 13.5px; color: var(--text-muted); }
-
-    /* Capabilities Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
-    }
-    .card h3 {
-      font-size: 17px;
-      margin-bottom: 10px;
-    }
-    .card p, .card li {
+    .tech-block p {
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--ink-soft);
     }
-    .card ul {
-      padding-left: 18px;
-      margin-top: 8px;
-      display: grid;
-      gap: 6px;
+    .tech-block code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--sunken);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--ink);
     }
+    .honest-note {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: var(--wine-tint);
+      border-left: 3px solid var(--wine);
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .honest-note strong { color: var(--ink); }
 
     /* Video Block */
-    .video-box {
-      background: var(--bg-soft);
-      border: 1px dashed #3b5270;
-      border-radius: 12px;
-      padding: 42px 24px;
-      text-align: center;
-    }
-    .video-box h3 { font-size: 20px; margin-bottom: 10px; }
-    .video-box p { color: var(--text-muted); max-width: 620px; margin: 0 auto 18px; font-size: 14.5px; }
-    .video-script {
-      display: inline-grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      max-width: 820px;
-      width: 100%;
-      text-align: left;
-      margin-top: 10px;
-    }
-    .video-script div {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .video-script strong { color: var(--text); display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 12px; }
-
-    /* Disclaimer */
-    .notice {
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      border-radius: 10px;
-      padding: 16px 20px;
-      font-size: 13.5px;
-      color: #fde68a;
+    .demo-frame {
       margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .demo-frame h3 {
+      font-family: var(--serif);
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+    .demo-frame p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+    .timeline {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .timeline span {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--wine);
     }
 
     /* Footer */
     footer {
-      padding: 44px 0;
-      background: var(--bg-soft);
+      padding: 48px 0;
+      background: var(--bg);
     }
-    .footer-grid {
+    .foot-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 20px;
+      align-items: flex-start;
+      gap: 24px;
     }
-    .contact-links {
+    .foot-author {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .foot-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+    .foot-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-    }
-    .contact-links a {
-      color: var(--text);
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 14px;
+      gap: 14px;
       font-family: var(--mono);
+      font-size: 13.5px;
     }
-    .contact-links a:hover { border-color: var(--accent); }
+    .foot-links a {
+      text-decoration: none;
+      color: var(--ink);
+      padding: 8px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .foot-links a:hover {
+      border-color: var(--wine);
+      color: var(--wine);
+    }
 
     /* Lightbox */
     .lightbox {
@@ -431,7 +568,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(6, 10, 15, 0.92);
+      background: rgba(20, 19, 18, 0.9);
       padding: 24px;
       place-items: center;
       cursor: zoom-out;
@@ -440,29 +577,41 @@
     .lightbox img {
       max-width: 96vw;
       max-height: 92vh;
-      background: #fff;
-      border-radius: 6px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      background: #FFFFFF;
+      border-radius: 3px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .nav-links { display: none; }
-      .cad-panel.active { grid-template-columns: 1fr; }
+      .hero-grid, .essay-grid, .sheet-view.active, .split-2, .demo-frame {
+        grid-template-columns: 1fr;
+      }
+      .ledger { grid-template-columns: repeat(2, 1fr); }
+      .ledger-item:nth-child(2) { border-right: none; }
+    }
+    @media (max-width: 520px) {
+      .ledger { grid-template-columns: 1fr; }
+      .ledger-item { border-right: none; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+      .ledger-item:last-child { border-bottom: none; padding-bottom: 0; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="container nav">
+  <div class="wrap nav">
     <a class="brand" href="#">
-      <img class="brand-logo" src="img/ikonka.svg" alt="Логотип Опора">
-      <span>ОПОРА</span>
+      <img src="img/ikonka.svg" alt="Логотип Опора">
+      <span class="brand-text">
+        <span class="brand-name">ОПОРА</span>
+        <span class="brand-sub">opora-stroi.ru</span>
+      </span>
     </a>
     <ul class="nav-links">
-      <li><a href="#drawings">Чертежи DXF</a></li>
-      <li><a href="#pipeline">Конвейер</a></li>
-      <li><a href="#architecture">Архитектура</a></li>
+      <li><a href="#why">Зачем проект</a></li>
+      <li><a href="#drawings">Чертежи А3</a></li>
+      <li><a href="#system">Как устроено</a></li>
       <li><a href="#demo">Демо</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
@@ -471,250 +620,295 @@
 
 <main>
   <section class="hero">
-    <div class="container">
-      <div class="badge">ConTech · Локальный ИИ + Python CAD · ГОСТ Р 21.101-2026</div>
-      <h1>Инженерный ИИ-комплекс для расчётов, чертежей DXF и проверки норм РФ</h1>
-      <p class="hero-sub">
-        <strong>Принцип «Опоры»:</strong> языковая модель работает с текстом и маршрутизацией, а все числа, теплофизика, подбор фундаментов, ВОР по ГЭСН-2022 и генерация чертежей выполняются проверяемым Python-кодом. Финальное решение остаётся за инженером.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#drawings">Смотреть реальные чертежи</a>
-        <a class="btn btn-secondary" href="#architecture">Техническая архитектура</a>
-        <a class="btn btn-secondary" href="#contacts">Связаться с автором</a>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Строительная документация · Локальный ИИ и Python CAD</div>
+          <h1>Единая база норм РФ и автоматический выпуск проектной документации</h1>
+          <p class="hero-lead">
+            «Опора» разделяет работу между языковой моделью и инженерным кодом: ИИ разбирает задачу и находит пункты СП и ГОСТ, а расчёты, подбор фундаментов, ВОР по ГЭСН-2022, чертежи DXF и пояснительная записка собираются проверяемыми алгоритмами. Финальное решение всегда за инженером.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-main" href="#drawings">Посмотреть листы А3</a>
+            <a class="link-quiet" href="#why">Зачем я это делаю</a>
+          </div>
+        </div>
+
+        <figure class="hero-plate" onclick="openLightbox('img/ar01_plan.png')">
+          <img src="img/ar01_plan.png" alt="Лист АР-01 — план первого этажа, собранный Опорой">
+          <figcaption class="plate-cap">
+            <strong>Лист АР-01 · М 1:50</strong>
+            <span>Сборка комплекта ~2,5 сек</span>
+          </figcaption>
+        </figure>
       </div>
 
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-val">~2,5 сек</div>
-          <div class="metric-label">Генерация полного комплекта (АР-01 + КЖ-01 + ВОР + ПЗ .docx) на ноутбуке, нормоконтроль &lt; 4 мс</div>
+      <div class="ledger">
+        <div class="ledger-item">
+          <div class="ledger-num">~2,5 сек</div>
+          <div class="ledger-desc">Выпуск комплекта (АР-01, АР-02, КЖ-01, ПЗ .docx и ВОР .xlsx с формулами), нормоконтроль &lt; 4 мс</div>
         </div>
-        <div class="metric">
-          <div class="metric-val">70,7%</div>
-          <div class="metric-label">Автопроверка на 75 инженерных вопросах с ловушками (Gemma 4 31B, 0 критических ошибок)</div>
+        <div class="ledger-item">
+          <div class="ledger-num">57 норм</div>
+          <div class="ledger-desc">2 468 страниц в локальном индексе + правила СП 131.2025, СП 50.2024, СП 20/22/24, ГОСТ Р 21.101-2026 и ГЭСН-2022</div>
         </div>
-        <div class="metric">
-          <div class="metric-val">108 DXF</div>
-          <div class="metric-label">Проиндексированная библиотека узлов + JSON-компилятор нестандартных узлов</div>
+        <div class="ledger-item">
+          <div class="ledger-num">89,3%</div>
+          <div class="ledger-desc">Точность на 75 инженерных вопросах с ловушками (67/75 на qwen2.5:14b, 0 галлюцинаций в числах; промахи — неполнота поиска в длинных статьях)</div>
         </div>
-        <div class="metric">
-          <div class="metric-val">10 tools</div>
-          <div class="metric-label">Реестр инженерных инструментов (JSON Schema) + round-trip импорт АР DXF</div>
+        <div class="ledger-item">
+          <div class="ledger-num">106 DXF</div>
+          <div class="ledger-desc">Проиндексированных узлов, JSON-компилятор нестандартных решений и 10 инструментов (JSON Schema)</div>
         </div>
-        <div class="metric">
-          <div class="metric-val">57 норм</div>
-          <div class="metric-label">2 468 стр. в локальном индексе + встроенные правила СП 131.2025, СП 50.2024, СП 20/22/24, ГОСТ Р 21.101-2026 и ГЭСН-2022</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="sec-alt">
+    <div class="wrap">
+      <div class="sec-label">Постановка задачи</div>
+      <div class="essay-grid">
+        <blockquote class="essay-quote">
+          «Значительная часть удорожания и брака на стройке — это дорогая ручная документация, разрозненные нормы и формальные проверки на сдаче.»
+        </blockquote>
+        <div class="essay-body">
+          <p>
+            Когда выпускаешь рабочую документацию вручную, большая часть времени уходит не на инженерные решения, а на рутину: перепроверку пунктов разных СП, пересчёт нагрузок после каждой правки планировки, оформление спецификаций и поиск нестыковок между разделами. Всё это закладывается в себестоимость квадратного метра, а на выходе проверки часто превращаются в формальность.
+          </p>
+          <p>
+            Идея «Опоры» — собрать актуальную нормативную базу РФ в единую проверяемую систему и подключить к ней расчётный и чертёжный конвейер. Вместо того чтобы просить нейросеть «придумать» числа, программа сама подтягивает климатологию района, считает теплотехнику, фундамент и объёмы работ по коду, проверяет геометрию DXF и выпускает комплект под контроль инженера.
+          </p>
+          <div class="essay-sign">
+            <strong>Данила Морозов</strong> — студент 4 курса НИУ МГСУ (ПГС), ранее инженер-проектировщик (11 выпущенных комплектов РД). Проект развивается как дипломная работа и прикладной прототип для ConTech.
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="drawings">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Выход системы</div>
-        <h2 class="section-title">Реальные листы А3, собранные «Опорой» из чата</h2>
-        <p class="section-desc">
-          Каждый лист формируется в формате DXF R2010 в истинном масштабе А3 (420×M × 297×M), проходит автоматический нормоконтроль геометрии и коллизий и рендерится в PNG. Нажмите на чертёж для увеличения.
-        </p>
-      </div>
-
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="ar01">АР-01 · План дома 10×8 м</button>
-        <button class="tab-btn" data-tab="lenta">КЖ-01 · Ленточный фундамент</button>
-        <button class="tab-btn" data-tab="plita">КЖ-01 · Плитный фундамент</button>
-        <button class="tab-btn" data-tab="svai">КЖ-01 · Свайный с ростверком</button>
-      </div>
-
-      <div class="cad-panel active" id="tab-ar01">
-        <div class="cad-frame" onclick="openLightbox('img/ar01_plan.png')">
-          <img src="img/ar01_plan.png" alt="АР-01 План первого этажа дома 10 на 8 м">
-          <span class="zoom-hint">Клик для увеличения</span>
+    <div class="wrap">
+      <div class="album-head">
+        <div>
+          <div class="sec-label">Примеры выпуска</div>
+          <h2 class="sec-title">Реальные чертежи А3, сгенерированные системой</h2>
+          <p class="sec-intro">
+            Каждый лист выходит в DXF R2010 в истинном масштабе А3 со шрифтом GOST2304A, проходит автоматический нормоконтроль геометрии и коллизий текста и сохраняется вместе с пояснительной запиской (.docx). Нажмите на лист, чтобы рассмотреть детали.
+          </p>
         </div>
-        <div class="cad-info">
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="ar01">АР-01 · План этажа</button>
+        <button class="tab-btn" data-tab="ar02">АР-02 · Разрез и узлы</button>
+        <button class="tab-btn" data-tab="lenta">КЖ-01 · Лента</button>
+        <button class="tab-btn" data-tab="plita">КЖ-01 · Плита</button>
+        <button class="tab-btn" data-tab="svai">КЖ-01 · Сваи</button>
+      </div>
+
+      <div class="sheet-view active" id="tab-ar01">
+        <div class="sheet-canvas" onclick="openLightbox('img/ar01_plan.png')">
+          <img src="img/ar01_plan.png" alt="Лист АР-01 — План первого этажа дома 10 на 8 м">
+          <span class="sheet-zoom">Увеличить</span>
+        </div>
+        <div class="sheet-meta">
           <h3>АР-01 · План первого этажа</h3>
-          <p>Автоматическая планировка с коридором, санузлом, кухней и заданным числом жилых комнат, экспликацией помещений и ведомостью проёмов по ГОСТ 21.501-2018.</p>
-          <ul class="spec-list">
-            <li><span>Габариты / масштаб</span><span>10×8 м · М 1:50 (А3)</span></li>
-            <li><span>Наружные стены</span><span>Газобетон 350 мм</span></li>
-            <li><span>Округление проёмов</span><span>кратно 10 мм</span></li>
-            <li><span>Шрифт / формат</span><span>GOST2304A.ttf · DXF R2010</span></li>
-            <li><span>Нормоконтроль</span><span>proverit_dxf() = OK (3,8 мс)</span></li>
-          </ul>
-          <span class="tag-ok">ezdxf.audit(): 0 ошибок</span>
+          <p>Параметрическая планировка с коридором, санузлом, кухней и заданным числом жилых комнат. Координата несущей стены по оси Б напрямую передаётся в расчёт фундамента.</p>
+          <table class="spec-table">
+            <tr><td>Габариты и масштаб</td><td>10×8 м · М 1:50 (А3)</td></tr>
+            <tr><td>Наружные стены</td><td>Газобетон 350 мм</td></tr>
+            <tr><td>Пролёты А–Б / Б–В</td><td>3 675 / 3 975 мм</td></tr>
+            <tr><td>Округление проёмов</td><td>кратно 10 мм</td></tr>
+            <tr><td>Нормоконтроль DXF</td><td>OK (3,8 мс)</td></tr>
+          </table>
+          <span class="check-ok">ezdxf.audit(): 0 ошибок</span>
         </div>
       </div>
 
-      <div class="cad-panel" id="tab-lenta">
-        <div class="cad-frame" onclick="openLightbox('img/kzh01_lenta.png')">
-          <img src="img/kzh01_lenta.png" alt="КЖ-01 Ленточный фундамент">
-          <span class="zoom-hint">Клик для увеличения</span>
+      <div class="sheet-view" id="tab-ar02">
+        <div class="sheet-canvas" onclick="openLightbox('img/ar02_razrez.png')">
+          <img src="img/ar02_razrez.png" alt="Лист АР-02 — Разрез 1-1 и конструктивные узлы М 1:20">
+          <span class="sheet-zoom">Увеличить</span>
         </div>
-        <div class="cad-info">
+        <div class="sheet-meta">
+          <h3>АР-02 · Разрез 1–1 и узлы</h3>
+          <p>Поперечный разрез по осям А–Б–В (согласован с планом АР-01, фундаментом КЖ-01 и теплотехникой города) и два конструктивных узла М 1:20 с многослойными выносками по ГОСТ 21.501-2018.</p>
+          <table class="spec-table">
+            <tr><td>Масштаб разреза / узлов</td><td>М 1:100 / М 1:20 (А3)</td></tr>
+            <tr><td>Ограждение (Новосибирск)</td><td>ГБ 350 + минвата 100 мм</td></tr>
+            <tr><td>Сопротивление R / Rтреб</td><td>4,29 / 3,51 м²·°C/Вт</td></tr>
+            <tr><td>Узел 1 / Узел 2</td><td>Цоколь и пол / Перекрытие</td></tr>
+            <tr><td>Нормоконтроль DXF</td><td>OK (&lt; 4 мс, audit = 0)</td></tr>
+          </table>
+          <span class="check-ok">ГОСТ 21.501-2018 · audit = 0</span>
+        </div>
+      </div>
+
+      <div class="sheet-view" id="tab-lenta">
+        <div class="sheet-canvas" onclick="openLightbox('img/kzh01_lenta.png')">
+          <img src="img/kzh01_lenta.png" alt="Лист КЖ-01 — Ленточный фундамент">
+          <span class="sheet-zoom">Увеличить</span>
+        </div>
+        <div class="sheet-meta">
           <h3>КЖ-01 · Ленточный фундамент</h3>
-          <p>Автовыбор при суглинке (R₀ = 180 кПа). Сбор нагрузок по СП 20.13330.2016 (Изм. 1–6, снег III района 1,5×1,4 = 2,1 кПа) и проверка давления под подошвой по СП 22.13330.2016.</p>
-          <ul class="spec-list">
-            <li><span>Несущая стена (ось Б)</span><span>пролёты 3 675 / 3 975 мм</span></li>
-            <li><span>Нагрузка N (наруж. / внутр.)</span><span>66,06 / 98,88 кН/м</span></li>
-            <li><span>Ширина подошвы b</span><span>400 / 600 мм</span></li>
-            <li><span>Использование R₀</span><span>91,8% / 91,6% (p ≤ R₀)</span></li>
-            <li><span>ВОР (ГЭСН-06)</span><span>бетон ленты 28,86 м³</span></li>
-          </ul>
-          <span class="tag-ok">Масштаб М 1:20 · audit = 0</span>
+          <p>Подбирается автоматически при суглинке (R₀ = 180 кПа). Грузовые полосы считаются по фактической оси Б из АР-01, глубина заложения — по промерзанию выбранного города.</p>
+          <table class="spec-table">
+            <tr><td>Ось Б · пролёты</td><td>3 675 / 3 975 мм</td></tr>
+            <tr><td>Нагрузка N (нар. / внутр.)</td><td>66,06 / 98,88 кН/м</td></tr>
+            <tr><td>Ширина подошвы b</td><td>400 / 600 мм</td></tr>
+            <tr><td>Использование R₀</td><td>91,8% / 91,6%</td></tr>
+            <tr><td>Бетон ленты (ГЭСН-06)</td><td>28,86 м³</td></tr>
+          </table>
+          <span class="check-ok">Масштаб М 1:20 · audit = 0</span>
         </div>
       </div>
 
-      <div class="cad-panel" id="tab-plita">
-        <div class="cad-frame" onclick="openLightbox('img/kzh01_plita.png')">
-          <img src="img/kzh01_plita.png" alt="КЖ-01 Плитный фундамент">
-          <span class="zoom-hint">Клик для увеличения</span>
+      <div class="sheet-view" id="tab-plita">
+        <div class="sheet-canvas" onclick="openLightbox('img/kzh01_plita.png')">
+          <img src="img/kzh01_plita.png" alt="Лист КЖ-01 — Плитный фундамент">
+          <span class="sheet-zoom">Увеличить</span>
         </div>
-        <div class="cad-info">
+        <div class="sheet-meta">
           <h3>КЖ-01 · Монолитная плита</h3>
-          <p>Автоматический переход на плитный фундамент при слабом основании (R₀ = 110 кПа). Разрез включает плиту 300 мм, ЭППС 100 мм, подбетонку 100 мм и песчано-щебёночную подушку 300 мм.</p>
-          <ul class="spec-list">
-            <li><span>Нагрузка с фундаментом</span><span>2 595,15 кН</span></li>
-            <li><span>Толщина плиты / площадь</span><span>300 мм · 80,0 м²</span></li>
-            <li><span>Давление p / R₀</span><span>32,44 кПа / 110 кПа (29,5%)</span></li>
-            <li><span>ВОР (ГЭСН-01 / 06)</span><span>котлован 64 м³, бетон 24 м³</span></li>
-            <li><span>Утепление под плитой</span><span>ЭППС 80 м²</span></li>
-          </ul>
-          <span class="tag-ok">Масштаб М 1:20 · audit = 0</span>
+          <p>Система автоматически переключается на плитный фундамент при слабом основании (R₀ = 110 кПа). В разрез включены ЭППС 100 мм, подбетонка и песчано-щебёночная подушка.</p>
+          <table class="spec-table">
+            <tr><td>Нагрузка с фундаментом</td><td>2 595,15 кН</td></tr>
+            <tr><td>Плита / площадь</td><td>300 мм · 80,0 м²</td></tr>
+            <tr><td>Давление p / R₀</td><td>32,44 / 110 кПа (29,5%)</td></tr>
+            <tr><td>Котлован / бетон плиты</td><td>64 м³ / 24 м³</td></tr>
+            <tr><td>Утепление (ЭППС)</td><td>80 м²</td></tr>
+          </table>
+          <span class="check-ok">Масштаб М 1:20 · audit = 0</span>
         </div>
       </div>
 
-      <div class="cad-panel" id="tab-svai">
-        <div class="cad-frame" onclick="openLightbox('img/kzh01_svai.png')">
-          <img src="img/kzh01_svai.png" alt="КЖ-01 Свайный фундамент с ростверком">
-          <span class="zoom-hint">Клик для увеличения</span>
+      <div class="sheet-view" id="tab-svai">
+        <div class="sheet-canvas" onclick="openLightbox('img/kzh01_svai.png')">
+          <img src="img/kzh01_svai.png" alt="Лист КЖ-01 — Свайный фундамент с ростверком">
+          <span class="sheet-zoom">Увеличить</span>
         </div>
-        <div class="cad-info">
+        <div class="sheet-meta">
           <h3>КЖ-01 · Свайный с ростверком</h3>
-          <p>Автовыбор при торфе / сильносжимаемых грунтах. Расчёт количества свай, шага в двух направлениях и сечения висячего ростверка с зазором 200 мм и ссылкой на ИГИ по СП 24.13330.2021.</p>
-          <ul class="spec-list">
-            <li><span>Нагрузка с ростверком</span><span>2 176,33 кН</span></li>
-            <li><span>Сваи (Ø300 мм, L = 6 м)</span><span>25 шт. (150 п. м.)</span></li>
-            <li><span>Шаг вдоль / поперёк</span><span>1,61 / 1,91 м</span></li>
-            <li><span>Макс. реакция / допуск</span><span>139,11 / 150,00 кН (92,7%)</span></li>
-            <li><span>Ростверк (ГЭСН-06)</span><span>400×500 мм · 8,77 м³</span></li>
-          </ul>
-          <span class="tag-ok">Масштаб М 1:50 · audit = 0</span>
+          <p>Автовыбор на торфе и сильносжимаемых грунтах. Расчёт числа свай, шага в двух направлениях и висячего ростверка с зазором 200 мм и пометкой об обязательных ИГИ по СП 24.13330.2021.</p>
+          <table class="spec-table">
+            <tr><td>Нагрузка с ростверком</td><td>2 176,33 кН</td></tr>
+            <tr><td>Сваи (Ø300 мм, L = 6 м)</td><td>25 шт. (150 п. м.)</td></tr>
+            <tr><td>Шаг вдоль / поперёк</td><td>1,61 / 1,91 м</td></tr>
+            <tr><td>Макс. реакция / допуск</td><td>139,11 / 150 кН (92,7%)</td></tr>
+            <tr><td>Ростверк (ГЭСН-06)</td><td>400×500 мм · 8,77 м³</td></tr>
+          </table>
+          <span class="check-ok">Масштаб М 1:50 · audit = 0</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="pipeline">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Вектор развития</div>
-        <h2 class="section-title">Сквозной конвейер: от исходных данных до выпуска листов</h2>
-        <p class="section-desc">
-          Инженер задаёт исходные параметры и контролирует результат; рутинные расчёты, подбор типовых узлов, ведомость объёмов и оформление листов выполняются автоматически.
-        </p>
-      </div>
-      <div class="pipeline">
-        <div class="step">
-          <div class="step-num">01 / ВХОД</div>
-          <h3>ТЗ и нормы РФ</h3>
-          <p>Разбор параметров объекта, поиск ограничений по базе СП/ГОСТ с точными цитатами и пунктами.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">02 / АР</div>
-          <h3>Планировка АР-01</h3>
-          <p>Генерация плана этажа, экспликации помещений и ведомости проёмов в DXF.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">03 / РАСЧЁТ</div>
-          <h3>Физика и КЖ</h3>
-          <p>Автовыбор фундамента (лента / плита / сваи), тепловой расчёт массивных плит (СП 412).</p>
-        </div>
-        <div class="step">
-          <div class="step-num">04 / СМЕТЫ</div>
-          <h3>ВОР по ГЭСН-2022</h3>
-          <p>Ведомость объёмов работ из единого паспорта объекта с привязкой к сборникам ФСНБ-2022.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">05 / ПРОВЕРКА</div>
-          <h3>Нормоконтроль</h3>
-          <p>Автоматическая проверка масштаба А3, рамки, коллизий текста, слоёв и структуры DXF за &lt; 4 мс.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">06 / КОНТРОЛЬ</div>
-          <h3>Приёмка инженером</h3>
-          <p>Выдача комплекта DXF + PNG + Пояснительной записки (.docx) по СП 131/50/20/22 с явными допущениями.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section id="system" class="sec-alt">
+    <div class="wrap">
+      <div class="sec-label">Устройство системы</div>
+      <h2 class="sec-title">От исходных данных до выпуска листов и записки</h2>
 
-  <section id="architecture">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Под капотом</div>
-        <h2 class="section-title">Архитектура без галлюцинаций в инженерных числах</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Нормативный RAG и сверка</h3>
-          <ul>
-            <li>База 57 документов (2 468 стр., 13,6 тыс. фрагментов): СП 412, СП 70, СП 435, СП 20, СП 22, СП 50, ГОСТ, ACI/TxDOT (справочно).</li>
-            <li>Гибридный поиск SQLite FTS + эмбеддинги <code>bge-m3</code>, строгие цитаты и автоперевод °F → °C.</li>
-            <li>Локальный запуск на Ollama — данные не покидают контур компании.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Расчётное ядро и CAD</h3>
-          <ul>
-            <li>Тепловой расчёт массивных ЖБ плит по СП 412: сверка с независимой численной схемой (≤ 0,05 °C) и замерами «Москва-Сити».</li>
-            <li>Генераторы DXF на <code>ezdxf</code> + <code>matplotlib</code>, конвертация DWG через ODA File Converter.</li>
-            <li>Реестр из 9 инструментов (<code>instrumenty_lab.py</code>) с валидацией JSON Schema.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Контроль качества и тесты</h3>
-          <ul>
-            <li>44 тестовых файла, 124 проверки карты значений, 167 контрольных и провокационных вопросов.</li>
-            <li>Автогенерация отчётов Word/PDF по ГОСТ 7.32.</li>
-            <li>Работает локально на обычном ноутбуке без облачных API.</li>
-          </ul>
-        </div>
-      </div>
+      <div class="split-2">
+        <ol class="stage-list">
+          <li>
+            <span class="stage-no">01</span>
+            <div>
+              <h3>Климатология и нормы РФ</h3>
+              <p>По городу (16 городов РФ из СП 131.13330.2025) подставляются ГСОП, глубина промерзания и снеговой район. Поиск по 57 документам выдаёт точные цитаты и пункты.</p>
+            </div>
+          </li>
+          <li>
+            <span class="stage-no">02</span>
+            <div>
+              <h3>Теплотехника ограждений</h3>
+              <p>По СП 50.13330.2024 рассчитывается R₀ стены, сравнивается с требуемым Rтреб и при необходимости подбирается толщина утеплителя.</p>
+            </div>
+          </li>
+          <li>
+            <span class="stage-no">03</span>
+            <div>
+              <h3>План АР-01 и обратный импорт DXF</h3>
+              <p>Выпускается план этажа с экспликацией и ведомостью проёмов. Если инженер сдвинет несущую стену в nanoCAD/AutoCAD и загрузит DXF обратно — расчёт КЖ и ПЗ обновятся автоматически.</p>
+            </div>
+          </li>
+          <li>
+            <span class="stage-no">04</span>
+            <div>
+              <h3>Расчёт фундаментов и теплофизика бетона</h3>
+              <p>Подбор ленты, плиты или свай по фактическим пролётам, плюс численное ядро расчёта температурного режима массивных ЖБ плит по СП 412 и проверка журналов термометрии.</p>
+            </div>
+          </li>
+          <li>
+            <span class="stage-no">05</span>
+            <div>
+              <h3>ВОР в Excel (.xlsx) и Пояснительная записка (.docx)</h3>
+              <p>Из единого паспорта объекта формируются ведомость объёмов работ в Excel с живыми формулами (ФСНБ/ГЭСН-2022) и структурированный документ ЭП-ПЗ (.docx).</p>
+            </div>
+          </li>
+          <li>
+            <span class="stage-no">06</span>
+            <div>
+              <h3>Программный нормоконтроль</h3>
+              <p>Перед выдачей каждый DXF проверяется за &lt; 4 мс на масштаб А3, рамку, штамп, пересечения стен, наложения текста и ошибки структуры <code>ezdxf.audit()</code>.</p>
+            </div>
+          </li>
+        </ol>
 
-      <div class="notice">
-        <strong>Статус проекта:</strong> действующий инженерный прототип (выпускная квалификационная работа НИУ МГСУ + портфолио ConTech). Конструктивные и сметные расчёты носят предварительный характер (эскиз/ТЭО), требуют инженерно-геологических изысканий, проверки осадок/армирования и утверждения инженером.
+        <div>
+          <div class="tech-aside">
+            <div class="tech-block">
+              <h3>Локальный контур</h3>
+              <p>Система работает на обычном ноутбуке без облачных API: Python, <code>ezdxf</code>, <code>matplotlib</code>, <code>python-docx</code>, SQLite FTS + <code>bge-m3</code>, ODA File Converter и локальная Ollama. Проектные файлы не уходят наружу.</p>
+            </div>
+            <div class="tech-block">
+              <h3>Сверка и тесты</h3>
+              <p>43 автоматических тестовых скрипта, 124 проверки карты значений и 167 контрольных вопросов. Тепловая модель массивных плит сверена с независимой численной схемой (≤ 0,05 °C) и замерами объектов «Москва-Сити».</p>
+            </div>
+            <div class="tech-block">
+              <h3>Реестр инструментов</h3>
+              <p>Все 10 инженерных сценариев описаны через <code>JSON Schema Draft 2020-12</code> — готовый слой для интеграции с агентами и MCP.</p>
+            </div>
+          </div>
+
+          <div class="honest-note">
+            <strong>Границы применимости:</strong> «Опора» — рабочий инженерный прототип (стадия ЭП/ТЭО). Конструктивные расчёты и ВОР носят предварительный характер, требуют инженерно-геологических изысканий, расчёта осадок/армирования и утверждения профильным инженером.
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="demo">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Демонстрация</div>
-        <h2 class="section-title">Видео работы системы (2 минуты)</h2>
-      </div>
-      <div class="video-box">
-        <!-- Чтобы вставить видео, замените блок ниже на <iframe> с YouTube / Rutube / VK Видео -->
-        <h3>Демо-видео готовится к публикации</h3>
-        <p>В ролике показан реальный локальный прогон без склеек: от вопроса по СП 412 до загрузки DWG-узла и выпуска комплекта АР-01 + КЖ-01 + ВОР в nanoCAD.</p>
-        <div class="video-script">
-          <div><strong>00:00 — 00:30</strong>Поиск по нормам РФ с дословной цитатой, пунктом и проверкой чисел</div>
-          <div><strong>00:30 — 01:05</strong>Сквозная генерация комплекта дома (АР-01 + КЖ-01 + ВОР по ГЭСН-2022)</div>
-          <div><strong>01:05 — 01:35</strong>Загрузка DWG-узла в библиотеку, автоконвертация и поиск по каталогу</div>
-          <div><strong>01:35 — 02:00</strong>Открытие готового DXF в nanoCAD, проверка штампа и нормоконтроля</div>
+    <div class="wrap">
+      <div class="sec-label">Демонстрация</div>
+      <h2 class="sec-title">Двухминутный прогон без склеек</h2>
+      <div class="demo-frame">
+        <!-- Когда видео будет готово, замените этот блок на <iframe> YouTube / Rutube / VK Видео -->
+        <div>
+          <h3>Запись готовится к публикации</h3>
+          <p>
+            В ролике показана реальная работа локальной версии: от вопроса по СП 412 и загрузки DWG-узла до выпуска комплекта АР-01 + КЖ-01 + ПЗ и открытия чертежа в nanoCAD.
+          </p>
         </div>
+        <ul class="timeline">
+          <li><span>00:00 — 00:30</span>Поиск по СП 412 с дословной цитатой, номером пункта и проверкой чисел</li>
+          <li><span>00:30 — 01:05</span>Выпуск комплекта дома (АР-01, КЖ-01, ВОР ГЭСН-2022 и ПЗ .docx) за ~2,5 сек</li>
+          <li><span>01:05 — 01:35</span>Загрузка DWG-узла, автоконвертация в DXF и поиск по каталогу из 108 узлов</li>
+          <li><span>01:35 — 02:00</span>Открытие готового DXF в nanoCAD, проверка штампа и нормоконтроля</li>
+        </ul>
       </div>
     </div>
   </section>
 </main>
 
 <footer id="contacts">
-  <div class="container footer-grid">
+  <div class="wrap foot-row">
     <div>
-      <div style="font-weight: 700; font-size: 16px; margin-bottom: 4px;">Данила Морозов · Проект «Опора»</div>
-      <div style="color: var(--text-muted); font-size: 14px;">НИУ МГСУ (ПГС, 4 курс) · ConTech, автоматизация проектирования и ИИ в строительстве</div>
+      <div class="foot-author">Данила Морозов · Проект «Опора»</div>
+      <div class="foot-sub">НИУ МГСУ (ПГС, 4 курс) · Автоматизация проектирования, ConTech и прикладной ИИ в строительстве.</div>
     </div>
-    <div class="contact-links">
-      <a href="https://t.me/OporaBld" target="_blank" rel="noopener">Telegram: @OporaBld</a>
+    <div class="foot-links">
+      <a href="https://t.me/OporaBld" target="_blank" rel="noopener">Telegram @OporaBld</a>
       <a href="mailto:9150539182m@gmail.com">9150539182m@gmail.com</a>
     </div>
   </div>
@@ -728,7 +922,7 @@
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.cad-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.sheet-view').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     });
